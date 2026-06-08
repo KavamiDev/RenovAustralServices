@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RenovAustral Services – Experts en Rénovation à La Réunion</title>
+  <meta name="description" content="Experts en rénovation intérieure à La Réunion. Peinture, plomberie, carrelage, étanchéité. Devis gratuit, intervention rapide partout sur l'île.">
+  <meta name="keywords" content="rénovation La Réunion, peinture bâtiment, plomberie, carrelage, étanchéité, Saint-Denis 974">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Variables ─── */
+    :root {
+      --n900: #07122a;
+      --n800: #0d1d3e;
+      --n700: #112b57;
+      --n600: #153472;
+      --b500: #1d56d4;
+      --b400: #3b7df0;
+      --b300: #60a5fa;
+      --b200: #93c5fd;
+      --b100: #dbeafe;
+      --b50:  #eff6ff;
+      --white: #ffffff;
+      --g50:  #f8fafc;
+      --g100: #f1f5f9;
+      --g200: #e2e8f0;
+      --g400: #94a3b8;
+      --g500: #64748b;
+      --g700: #334155;
+      --g900: #0f172a;
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--g900); line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── Utility ─── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+    .section    { padding: 5rem 1.5rem; }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 1rem 0;
+      transition: background .3s, padding .3s, box-shadow .3s;
+    }
+    .nav.solid {
+      background: rgba(7, 18, 42, .96);
+      backdrop-filter: blur(12px);
+      padding: .7rem 0;
+      box-shadow: 0 4px 24px rgba(0,0,0,.35);
+    }
+    .nav__inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Logo */
+    .nav__logo { display: flex; align-items: center; gap: .7rem; }
+    .nav__logo-svg { width: 42px; height: 42px; flex-shrink: 0; }
+    .nav__logo-text { display: flex; flex-direction: column; }
+    .nav__logo-name {
+      font-size: 1.05rem; font-weight: 800; color: var(--white);
+      letter-spacing: -.02em; line-height: 1.15;
+    }
+    .nav__logo-sub {
+      font-size: .6rem; font-weight: 600; color: var(--b300);
+      text-transform: uppercase; letter-spacing: .1em;
+    }
+
+    /* Links */
+    .nav__links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .nav__links a {
+      font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.8);
+      transition: color .2s;
+    }
+    .nav__links a:hover { color: var(--b300); }
+    .nav__links .cta {
+      background: var(--b500); color: var(--white) !important;
+      padding: .45rem 1.2rem; border-radius: 6px; font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .nav__links .cta:hover { background: var(--b400); transform: translateY(-1px); }
+
+    /* Mobile toggle */
+    .nav__burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav__burger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav__burger.open span:nth-child(2) { opacity: 0; }
+    .nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh; background: var(--n900);
+      position: relative; display: flex; align-items: center; overflow: hidden;
+    }
+
+    /* Hexagon background (CSS-drawn, no img needed) */
+    .hero__hexbg {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .hex-wrap {
+      position: absolute; inset: -20%;
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
+      transform: rotate(-12deg) scale(1.1);
+      opacity: .07;
+    }
+    .hx {
+      aspect-ratio: 1;
+      background: var(--b500);
+      clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    }
+    .hx:nth-child(3n)   { background: var(--b300); opacity: .6; }
+    .hx:nth-child(5n+2) { background: var(--b400); }
+
+    .hero__glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 65% 45%, rgba(29,86,212,.28) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 15% 75%, rgba(17,43,87,.45) 0%, transparent 55%);
+    }
+
+    .hero__content {
+      position: relative; z-index: 1;
+      max-width: 1160px; margin: 0 auto;
+      padding: 7.5rem 1.5rem 4rem;
+      display: grid; grid-template-columns: 1fr 420px; gap: 3.5rem; align-items: center;
+    }
+
+    /* Badge */
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(29,86,212,.18);
+      border: 1px solid rgba(96,165,250,.3);
+      border-radius: 100px; padding: .3rem 1rem;
+      font-size: .75rem; font-weight: 600; color: var(--b300);
+      margin-bottom: 1.4rem; letter-spacing: .02em;
+    }
+    .hero__badge::before {
+      content:''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--b300); animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .hero__title {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.12; letter-spacing: -.03em; margin-bottom: 1.25rem;
+    }
+    .hero__title em { color: var(--b300); font-style: normal; }
+
+    .hero__desc {
+      font-size: 1.05rem; color: rgba(255,255,255,.65);
+      max-width: 490px; margin-bottom: 2rem;
+    }
+
+    .hero__actions { display: flex; gap: .875rem; flex-wrap: wrap; margin-bottom: 2.75rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .85rem 1.9rem; border-radius: 8px;
+      font-size: .95rem; font-weight: 700; transition: all .2s;
+    }
+    .btn--primary {
+      background: var(--b500); color: var(--white);
+      box-shadow: 0 4px 18px rgba(29,86,212,.45);
+    }
+    .btn--primary:hover { background: var(--b400); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29,86,212,.55); }
+    .btn--ghost {
+      background: rgba(255,255,255,.08); color: var(--white);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .btn--ghost:hover { background: rgba(255,255,255,.16); }
+
+    /* Stats row */
+    .hero__stats { display: flex; gap: 2.25rem; }
+    .stat__n { font-size: 1.9rem; font-weight: 900; color: var(--white); line-height: 1; }
+    .stat__l { font-size: .7rem; color: rgba(255,255,255,.45); margin-top: .2rem; }
+
+    /* Hero card */
+    .hero__card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero__card-label {
+      font-size: .65rem; font-weight: 600; color: rgba(255,255,255,.4);
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem;
+    }
+    .pill-list { display: flex; flex-direction: column; gap: .65rem; }
+    .pill {
+      display: flex; align-items: center; gap: .875rem;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: .8rem 1rem;
+      transition: all .2s;
+    }
+    .pill:hover { background: rgba(29,86,212,.2); border-color: rgba(96,165,250,.3); }
+    .pill__ico {
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--b500), var(--b300));
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .pill__name { color: var(--white); font-size: .875rem; font-weight: 500; flex: 1; }
+    .pill__check { color: var(--b300); font-size: .85rem; }
+
+    .hero__card-foot {
+      margin-top: 1.25rem; padding-top: 1.1rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; gap: .65rem;
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+    .hero__card-foot span { font-size: .75rem; color: rgba(255,255,255,.5); }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    .sec-label {
+      font-size: .72rem; font-weight: 700; color: var(--b500);
+      text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem;
+    }
+    .sec-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+      font-weight: 900; color: var(--g900);
+      letter-spacing: -.025em; line-height: 1.2; margin-bottom: .875rem;
+    }
+    .sec-desc { font-size: .95rem; color: var(--g500); max-width: 540px; }
+    .sec-head  { margin-bottom: 3rem; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .svc-card {
+      background: var(--white);
+      border: 1.5px solid var(--g200);
+      border-radius: 12px; padding: 1.75rem;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .svc-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--b500), var(--b300));
+      opacity: 0; transition: opacity .25s;
+    }
+    .svc-card:hover { border-color: var(--b200); box-shadow: 0 8px 32px rgba(29,86,212,.11); transform: translateY(-3px); }
+    .svc-card:hover::after { opacity: 1; }
+    .svc-ico {
+      width: 50px; height: 50px; background: var(--b50);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.45rem; margin-bottom: 1.1rem;
+    }
+    .svc-title { font-size: 1rem; font-weight: 700; color: var(--g900); margin-bottom: .4rem; }
+    .svc-desc  { font-size: .84rem; color: var(--g500); line-height: 1.65; }
+
+    /* ═══════════════════════════════════════════
+       WHY US
+    ═══════════════════════════════════════════ */
+    .why { background: var(--n900); }
+    .why .sec-label { color: var(--b300); }
+    .why .sec-title { color: var(--white); }
+    .why .sec-desc  { color: rgba(255,255,255,.55); }
+
+    .why__grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center;
+    }
+
+    .feat-list { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2.5rem; }
+    .feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .feat__ico {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(29,86,212,.2);
+      border: 1px solid rgba(96,165,250,.22);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .feat h4 { font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .2rem; }
+    .feat p  { font-size: .83rem; color: rgba(255,255,255,.55); }
+
+    /* Info card */
+    .info-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 2.25rem;
+    }
+    .info-card-label {
+      font-size: .65rem; font-weight: 600; color: rgba(255,255,255,.4);
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.5rem;
+    }
+    .info-rows { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-row { display: flex; align-items: center; gap: 1rem; }
+    .info-ico {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--b500), var(--b300));
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .info-lbl { font-size: .65rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; }
+    .info-val { font-size: .9rem; color: var(--white); font-weight: 600; }
+
+    .zones-wrap { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); }
+    .zones-label { font-size: .7rem; color: rgba(255,255,255,.4); margin-bottom: .75rem; }
+    .zones { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .zone-tag {
+      background: rgba(29,86,212,.18); border: 1px solid rgba(96,165,250,.22);
+      border-radius: 100px; padding: .2rem .7rem;
+      font-size: .72rem; color: rgba(255,255,255,.7);
+    }
+
+    /* ═══════════════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════════════ */
+    .process { background: var(--g50); }
+    .process .sec-head { text-align: center; }
+    .process .sec-desc { margin: 0 auto; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem;
+      position: relative;
+    }
+    .steps::before {
+      content: ''; position: absolute; top: 28px; left: 12.5%; right: 12.5%;
+      height: 2px; background: linear-gradient(90deg, var(--b500), var(--b300));
+      z-index: 0;
+    }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step__num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--b500); color: var(--white);
+      font-size: 1.2rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem;
+      border: 3px solid var(--g50);
+      box-shadow: 0 0 0 4px var(--b100);
+    }
+    .step__title { font-size: .95rem; font-weight: 700; color: var(--g900); margin-bottom: .4rem; }
+    .step__desc  { font-size: .8rem; color: var(--g500); }
+
+    /* ═══════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════ */
+    .contact__grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 4rem; align-items: start;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.15rem; margin-top: 2rem; }
+    .ci {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .ci__ico {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--b50); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .ci__lbl { font-size: .65rem; color: var(--g400); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+    .ci__val { font-size: .95rem; font-weight: 700; color: var(--g900); }
+    .ci__val a { transition: color .2s; }
+    .ci__val a:hover { color: var(--b500); }
+
+    /* Form */
+    .form-box {
+      background: var(--g50); border: 1.5px solid var(--g200);
+      border-radius: 16px; padding: 2.25rem;
+    }
+    .form-box__title    { font-size: 1.1rem; font-weight: 800; color: var(--g900); margin-bottom: .3rem; }
+    .form-box__subtitle { font-size: .82rem; color: var(--g500); margin-bottom: 1.75rem; }
+
+    .form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1rem; }
+    .fg label {
+      display: block; font-size: .75rem; font-weight: 700;
+      color: var(--g700); margin-bottom: .4rem;
+    }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: .75rem 1rem;
+      border: 1.5px solid var(--g200); border-radius: 8px;
+      font-size: .875rem; font-family: inherit; color: var(--g900);
+      background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: var(--b500); box-shadow: 0 0 0 3px rgba(29,86,212,.1);
+    }
+    .fg textarea { height: 105px; resize: vertical; }
+
+    .form-submit {
+      width: 100%; padding: .9rem;
+      background: var(--b500); color: var(--white);
+      border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .form-submit:hover { background: var(--b400); transform: translateY(-1px); }
+    .form-note {
+      text-align: center; font-size: .72rem; color: var(--g400); margin-top: .75rem;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none; text-align: center; padding: 3rem 1rem;
+    }
+    .form-success__ico { font-size: 3.5rem; margin-bottom: 1rem; }
+    .form-success h3   { font-size: 1.15rem; font-weight: 800; color: var(--g900); margin-bottom: .5rem; }
+    .form-success p    { font-size: .875rem; color: var(--g500); }
+
+    /* ═══════════════════════════════════════════
+       CTA BAND
+    ═══════════════════════════════════════════ */
+    .cta-band {
+      background: linear-gradient(135deg, var(--n700) 0%, var(--b500) 100%);
+      padding: 4rem 1.5rem; text-align: center;
+    }
+    .cta-band h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 900; color: var(--white);
+      letter-spacing: -.02em; margin-bottom: .75rem;
+    }
+    .cta-band p { font-size: 1rem; color: rgba(255,255,255,.7); margin-bottom: 2rem; }
+    .cta-band .btn--white {
+      background: var(--white); color: var(--b500);
+      font-weight: 800; padding: .9rem 2.25rem; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .cta-band .btn--white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer { background: var(--n900); padding: 2rem 1.5rem; }
+    .footer__inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer__brand { display: flex; align-items: center; gap: .7rem; }
+    .footer__name  { font-size: .9rem; font-weight: 700; color: var(--white); }
+    .footer__addr  { font-size: .75rem; color: rgba(255,255,255,.4); }
+    .footer__copy  { font-size: .75rem; color: rgba(255,255,255,.4); text-align: center; }
+    .footer__links { display: flex; gap: 1.5rem; }
+    .footer__links a { font-size: .78rem; color: rgba(255,255,255,.45); transition: color .2s; }
+    .footer__links a:hover { color: var(--b300); }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .steps         { grid-template-columns: repeat(2,1fr); }
+      .steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      /* Nav mobile */
+      .nav__links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--n900); flex-direction: column;
+        padding: 1.25rem 1.5rem; gap: .875rem;
+        border-top: 1px solid rgba(255,255,255,.1);
+      }
+      .nav__links.open { display: flex; }
+      .nav__burger { display: flex; }
+
+      /* Hero */
+      .hero__content {
+        grid-template-columns: 1fr; text-align: center;
+        padding: 6.5rem 1.5rem 3rem;
+      }
+      .hero__desc    { margin: 0 auto 2rem; }
+      .hero__actions { justify-content: center; }
+      .hero__stats   { justify-content: center; }
+
+      /* Grids */
+      .services-grid { grid-template-columns: 1fr; }
+      .why__grid     { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row2     { grid-template-columns: 1fr; }
+
+      /* Footer */
+      .footer__inner { flex-direction: column; text-align: center; }
+      .footer__links { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero__stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+
+      <!-- Logo -->
+      <a href="#" class="nav__logo" aria-label="RenovAustral Services">
+        <svg class="nav__logo-svg" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="42" height="42" rx="8" fill="#07122a"/>
+          <!-- Lettre R -->
+          <text x="6" y="32" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="900" fill="white">R</text>
+          <!-- Rouleau de peinture -->
+          <rect x="24" y="19" width="14" height="6" rx="2" fill="#1d56d4"/>
+          <rect x="24" y="19" width="3"  height="6" fill="#0d3fa0"/>
+          <rect x="27" y="19" width="3"  height="6" fill="#1d56d4"/>
+          <rect x="30" y="19" width="3"  height="6" fill="#3b7df0"/>
+          <rect x="33" y="19" width="3"  height="6" fill="#60a5fa"/>
+          <!-- Manche -->
+          <line x1="31" y1="25" x2="33" y2="33" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="33.5" cy="34" r="1.8" fill="white"/>
+        </svg>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">RenovAustral</span>
+          <span class="nav__logo-sub">Services · Réunion 974</span>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#processus">Notre méthode</a></li>
+        <li><a href="#contact" class="cta">Devis gratuit</a></li>
+      </ul>
+
+      <button class="nav__burger" id="burger" aria-label="Menu" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="accueil">
+    <div class="hero__hexbg">
+      <div class="hex-wrap" id="hexWrap"></div>
+      <div class="hero__glow"></div>
+    </div>
+
+    <div class="hero__content">
+      <!-- Left -->
+      <div>
+        <div class="hero__badge">Experts en rénovation à La Réunion</div>
+        <h1 class="hero__title">
+          Transformez votre <em>intérieur</em><br>avec une équipe locale de confiance
+        </h1>
+        <p class="hero__desc">
+          De la peinture à l'étanchéité, RenovAustral Services intervient rapidement partout sur l'île pour l'ensemble de vos travaux de rénovation.
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">
+            Devis gratuit
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="tel:0693818791" class="btn btn--ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.1 17.9l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            06 93 81 87 91
+          </a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <div class="stat__n">10+</div>
+            <div class="stat__l">Années d'expérience</div>
+          </div>
+          <div>
+            <div class="stat__n">500+</div>
+            <div class="stat__l">Chantiers réalisés</div>
+          </div>
+          <div>
+            <div class="stat__n">100%</div>
+            <div class="stat__l">Locaux &amp; de confiance</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right card -->
+      <div class="hero__card">
+        <p class="hero__card-label">Nos prestations</p>
+        <div class="pill-list">
+          <div class="pill"><div class="pill__ico">🏗️</div><span class="pill__name">Rénovation intérieure</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">🖌️</div><span class="pill__name">Peinture en bâtiment</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">🔧</div><span class="pill__name">Plomberie</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">🏠</div><span class="pill__name">Carrelage</span><span class="pill__check">✓</span></div>
+          <div class="pill"><div class="pill__ico">🛡️</div><span class="pill__name">Étanchéité</span><span class="pill__check">✓</span></div>
+        </div>
+        <div class="hero__card-foot">
+          <div class="dot-green"></div>
+          <span>Devis gratuit · Intervention rapide · Toute l'île</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SERVICES ══════════════ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label">Nos services</p>
+        <h2 class="sec-title">Tout ce dont vous avez besoin<br>pour votre rénovation</h2>
+        <p class="sec-desc">Une équipe polyvalente et expérimentée pour prendre en charge l'ensemble de vos travaux, de A à Z.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-ico">🏗️</div>
+          <h3 class="svc-title">Rénovation intérieure</h3>
+          <p class="svc-desc">Réaménagement complet ou partiel de vos espaces de vie. Nous transformons votre intérieur selon vos envies et votre budget.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico">🖌️</div>
+          <h3 class="svc-title">Peinture en bâtiment</h3>
+          <p class="svc-desc">Application soignée de peintures intérieures et extérieures. Finitions impeccables, durabilité garantie sous le climat réunionnais.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico">🔧</div>
+          <h3 class="svc-title">Plomberie</h3>
+          <p class="svc-desc">Installation, réparation et remplacement de vos équipements sanitaires. Intervention rapide pour fuites et pannes urgentes.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico">🔲</div>
+          <h3 class="svc-title">Carrelage</h3>
+          <p class="svc-desc">Pose de carrelage sol et mural, intérieur comme extérieur. Large choix de formats et de finitions pour sublimer vos espaces.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico">🛡️</div>
+          <h3 class="svc-title">Étanchéité</h3>
+          <p class="svc-desc">Protection durable contre l'humidité et les infiltrations. Solutions adaptées au climat tropical de La Réunion.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-ico">📋</div>
+          <h3 class="svc-title">Devis &amp; accompagnement</h3>
+          <p class="svc-desc">Devis gratuit et sans engagement. Nous vous guidons dans votre projet avec transparence et professionnalisme du début à la fin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ WHY US ══════════════ -->
+  <section class="section why" id="pourquoi">
+    <div class="container">
+      <div class="why__grid">
+
+        <!-- Left text -->
+        <div>
+          <p class="sec-label">Pourquoi nous choisir</p>
+          <h2 class="sec-title">L'expertise locale au service de votre projet</h2>
+          <p class="sec-desc">Une équipe réunionnaise qui connaît les contraintes locales et intervient rapidement partout sur l'île.</p>
+
+          <div class="feat-list">
+            <div class="feat">
+              <div class="feat__ico">⚡</div>
+              <div>
+                <h4>Intervention rapide</h4>
+                <p>Nous intervenons rapidement partout sur l'île, de Saint-Denis au Sud sauvage.</p>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="feat__ico">🏝️</div>
+              <div>
+                <h4>Expertise locale</h4>
+                <p>Nous maîtrisons les spécificités du bâtiment réunionnais et du climat tropical.</p>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="feat__ico">✅</div>
+              <div>
+                <h4>Travail soigné et garanti</h4>
+                <p>Chaque chantier est réalisé avec rigueur. Résultat garanti à la hauteur de vos attentes.</p>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="feat__ico">💬</div>
+              <div>
+                <h4>Devis gratuit et transparent</h4>
+                <p>Un devis clair, sans surprise, adapté à votre projet et à votre budget.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right info card -->
+        <div class="info-card">
+          <p class="info-card-label">Nous contacter directement</p>
+          <div class="info-rows">
+            <div class="info-row">
+              <div class="info-ico">📞</div>
+              <div>
+                <div class="info-lbl">Téléphone</div>
+                <div class="info-val"><a href="tel:0693818791">06 93 81 87 91</a></div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-ico">✉️</div>
+              <div>
+                <div class="info-lbl">Email</div>
+                <div class="info-val"><a href="mailto:renovaustral@gmail.com">renovaustral@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-ico">📍</div>
+              <div>
+                <div class="info-lbl">Adresse</div>
+                <div class="info-val">13 allée Bonnier, Saint-Denis 97400</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zones-wrap">
+            <div class="zones-label">Zone d'intervention</div>
+            <div class="zones">
+              <span class="zone-tag">Saint-Denis</span>
+              <span class="zone-tag">Saint-Pierre</span>
+              <span class="zone-tag">Saint-Paul</span>
+              <span class="zone-tag">Le Tampon</span>
+              <span class="zone-tag">Saint-Louis</span>
+              <span class="zone-tag">Saint-Leu</span>
+              <span class="zone-tag">Saint-André</span>
+              <span class="zone-tag">+ toute l'île</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ PROCESS ══════════════ -->
+  <section class="section process" id="processus">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label">Comment ça marche</p>
+        <h2 class="sec-title">Simple, rapide et transparent</h2>
+        <p class="sec-desc">De la première prise de contact à la livraison, nous vous accompagnons à chaque étape.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3 class="step__title">Prise de contact</h3>
+          <p class="step__desc">Appelez-nous ou remplissez le formulaire. Nous répondons sous 24h.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3 class="step__title">Visite &amp; devis</h3>
+          <p class="step__desc">Nous venons sur place évaluer votre projet et établir un devis 100% gratuit.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3 class="step__title">Réalisation</h3>
+          <p class="step__desc">Notre équipe prend en charge vos travaux avec soin et professionnalisme.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">4</div>
+          <h3 class="step__title">Livraison</h3>
+          <p class="step__desc">Nous validons ensemble le résultat final. Votre satisfaction est notre priorité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+
+        <!-- Left info -->
+        <div>
+          <p class="sec-label">Contact</p>
+          <h2 class="sec-title" style="font-size:clamp(1.4rem,2.4vw,2rem);">Obtenez votre<br>devis gratuit</h2>
+          <p style="color:var(--g500); font-size:.9rem; margin-top:.75rem; max-width:380px;">
+            Décrivez votre projet, nous vous recontactons rapidement pour établir un devis personnalisé et sans engagement.
+          </p>
+
+          <div class="contact-items">
+            <div class="ci">
+              <div class="ci__ico">📞</div>
+              <div><div class="ci__lbl">Téléphone</div><div class="ci__val"><a href="tel:0693818791">06 93 81 87 91</a></div></div>
+            </div>
+            <div class="ci">
+              <div class="ci__ico">✉️</div>
+              <div><div class="ci__lbl">Email</div><div class="ci__val"><a href="mailto:renovaustral@gmail.com">renovaustral@gmail.com</a></div></div>
+            </div>
+            <div class="ci">
+              <div class="ci__ico">📍</div>
+              <div><div class="ci__lbl">Adresse</div><div class="ci__val">13 allée Bonnier, Saint-Denis 97400</div></div>
+            </div>
+            <div class="ci">
+              <div class="ci__ico">🕐</div>
+              <div><div class="ci__lbl">Horaires</div><div class="ci__val">Lun – Sam · 7h – 18h</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right form -->
+        <div class="form-box" id="formBox">
+          <h3 class="form-box__title">Demande de devis</h3>
+          <p class="form-box__subtitle">Réponse garantie sous 24h &nbsp;·&nbsp; 100% gratuit &amp; sans engagement</p>
+
+          <div id="formContent">
+            <div class="form-row2">
+              <div class="fg">
+                <label for="fname">Prénom &amp; Nom *</label>
+                <input type="text" id="fname" name="fname" placeholder="Jean Dupont" required>
+              </div>
+              <div class="fg">
+                <label for="fphone">Téléphone *</label>
+                <input type="tel" id="fphone" name="fphone" placeholder="06 93 XX XX XX" required>
+              </div>
+            </div>
+            <div class="fg">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" name="femail" placeholder="votre@email.com">
+            </div>
+            <div class="fg">
+              <label for="fservice">Type de travaux *</label>
+              <select id="fservice" name="fservice" required>
+                <option value="" disabled selected>Sélectionnez un service</option>
+                <option value="renovation">Rénovation intérieure</option>
+                <option value="peinture">Peinture en bâtiment</option>
+                <option value="plomberie">Plomberie</option>
+                <option value="carrelage">Carrelage</option>
+                <option value="etancheite">Étanchéité</option>
+                <option value="multi">Plusieurs services</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="fmsg">Description du projet</label>
+              <textarea id="fmsg" name="fmsg" placeholder="Décrivez vos travaux, la surface concernée, votre localisation sur l'île…"></textarea>
+            </div>
+            <button type="button" class="form-submit" onclick="submitForm()">
+              Envoyer ma demande de devis →
+            </button>
+            <p class="form-note">En soumettant ce formulaire, vous acceptez d'être recontacté par RenovAustral Services.</p>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <div class="form-success__ico">✅</div>
+            <h3>Demande envoyée !</h3>
+            <p>Merci pour votre message. Notre équipe vous contactera dans les <strong>24h</strong> pour établir votre devis gratuit.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ CTA BAND ══════════════ -->
+  <div class="cta-band">
+    <div class="container">
+      <h2>Prêt à démarrer votre projet ?</h2>
+      <p>Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé.</p>
+      <a href="tel:0693818791" class="btn--white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.43a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91A16 16 0 0015.1 17.9l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Appeler maintenant · 06 93 81 87 91
+      </a>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg width="30" height="30" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <rect width="42" height="42" rx="8" fill="#07122a"/>
+          <text x="6" y="32" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="900" fill="white">R</text>
+          <rect x="24" y="19" width="14" height="6" rx="2" fill="#1d56d4"/>
+          <rect x="24" y="19" width="3"  height="6" fill="#0d3fa0"/>
+          <rect x="27" y="19" width="3"  height="6" fill="#1d56d4"/>
+          <rect x="30" y="19" width="3"  height="6" fill="#3b7df0"/>
+          <rect x="33" y="19" width="3"  height="6" fill="#60a5fa"/>
+          <line x1="31" y1="25" x2="33" y2="33" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="33.5" cy="34" r="1.8" fill="white"/>
+        </svg>
+        <div>
+          <div class="footer__name">RenovAustral Services</div>
+          <div class="footer__addr">13 allée Bonnier · Saint-Denis 97400 · La Réunion</div>
+        </div>
+      </div>
+
+      <p class="footer__copy">© 2024 RenovAustral Services · Tous droits réservés</p>
+
+      <div class="footer__links">
+        <a href="tel:0693818791">06 93 81 87 91</a>
+        <a href="mailto:renovaustral@gmail.com">renovaustral@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════ JS ══════════════ -->
+  <script>
+    // Hexagon background generation
+    (function () {
+      var wrap = document.getElementById('hexWrap');
+      for (var i = 0; i < 144; i++) {
+        var d = document.createElement('div');
+        d.className = 'hx';
+        wrap.appendChild(d);
+      }
+    })();
+
+    // Navbar scroll solidification
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () {
+      nav.classList.toggle('solid', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile nav
+    function toggleNav() {
+      var links  = document.getElementById('navLinks');
+      var burger = document.getElementById('burger');
+      var open   = links.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    }
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav__links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('burger').classList.remove('open');
+      });
+    });
+
+    // Form submission
+    function submitForm() {
+      var name    = document.getElementById('fname').value.trim();
+      var phone   = document.getElementById('fphone').value.trim();
+      var service = document.getElementById('fservice').value;
+
+      if (!name || !phone || !service) {
+        // Simple inline validation highlight
+        [['fname', name], ['fphone', phone], ['fservice', service]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (!pair[1]) {
+            el.style.borderColor = '#ef4444';
+            el.addEventListener('input', function () { el.style.borderColor = ''; }, { once: true });
+          }
+        });
+        return;
+      }
+
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
